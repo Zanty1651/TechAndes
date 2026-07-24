@@ -23,9 +23,25 @@ import com.TechAndes.E_commerce.repository.ProductoRepository;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Servicio que gestiona la lógica de negocio para los Pedidos.
+ * Se encarga de la orquestación entre repositorios, validación de stock
+ * y cálculos de precios.
+ */
+
 @Service
 @RequiredArgsConstructor
 public class PedidoService {
+
+        /**
+     * Crea un nuevo pedido procesando sus líneas, validando stock disponible
+     * y calculando el total a pagar. Resta automáticamente el stock del inventario.
+     *
+     * @param pedidoDTO objeto con los datos del cliente y los productos a comprar
+     * @return el pedido guardado con su ID generado y total calculado
+     * @throws ResourceNotFoundException si el cliente o algún producto no existe
+     * @throws BadRequestException si el pedido no tiene líneas o el stock es insuficiente
+     */
 
     private final PedidoRepository pedidoRepository;
     private final ClienteRepository clienteRepository;

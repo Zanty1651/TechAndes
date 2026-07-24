@@ -17,11 +17,25 @@ import com.TechAndes.E_commerce.service.PedidoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Controlador REST que expone los endpoints para la gestión de Pedidos.
+ * Proporciona acceso a través de la ruta base "/api/pedidos".
+ */
+
 @RestController
 @RequestMapping("/api/pedidos")
 @RequiredArgsConstructor
 public class PedidoController {
 
+
+        /**
+     * Endpoint para crear un nuevo pedido en el sistema.
+     * Requiere que el cuerpo de la petición cumpla con las validaciones de {@link PedidoDTO}.
+     *
+     * @param pedidoDTO el cuerpo de la petición en formato JSON
+     * @return una respuesta HTTP 201 (Created) con el pedido creado
+     */
+    
     private final PedidoService pedidoService;
 
     @GetMapping
