@@ -15,6 +15,7 @@ import com.TechAndes.E_commerce.dto.CategoriaDTO;
 import com.TechAndes.E_commerce.service.CategoriaService;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/categorias")
@@ -33,8 +34,8 @@ public class CategoriaController {
         return ResponseEntity.ok(categoriaService.findById(id));
     }
 
-    @PostMapping
-    public ResponseEntity<CategoriaDTO> create(@RequestBody CategoriaDTO categoriaDTO) {
+   @PostMapping
+    public ResponseEntity<CategoriaDTO> create(@Valid @RequestBody CategoriaDTO categoriaDTO) {
         CategoriaDTO created = categoriaService.save(categoriaDTO);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }

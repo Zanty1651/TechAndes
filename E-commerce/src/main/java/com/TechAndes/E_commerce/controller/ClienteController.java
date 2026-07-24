@@ -15,6 +15,7 @@ import com.TechAndes.E_commerce.dto.ClienteDTO;
 import com.TechAndes.E_commerce.service.ClienteService;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid; 
 
 @RestController
 @RequestMapping("/api/clientes")
@@ -34,8 +35,8 @@ public class ClienteController {
     }
 
     @PostMapping
-    public ResponseEntity<ClienteDTO> create(@RequestBody ClienteDTO clienteDTO) {
-        ClienteDTO created = clienteService.save(clienteDTO);
-        return new ResponseEntity<>(created, HttpStatus.CREATED);
+    public ResponseEntity<ClienteDTO> create(@Valid @RequestBody ClienteDTO clienteDTO) {
+    ClienteDTO created = clienteService.save(clienteDTO);
+    return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 }

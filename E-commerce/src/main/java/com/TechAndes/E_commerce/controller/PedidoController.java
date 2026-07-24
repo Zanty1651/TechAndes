@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.TechAndes.E_commerce.dto.PedidoDTO;
 import com.TechAndes.E_commerce.service.PedidoService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -33,8 +34,8 @@ public class PedidoController {
         return ResponseEntity.ok(pedidoService.findById(id));
     }
 
-    @PostMapping
-    public ResponseEntity<PedidoDTO> create(@RequestBody PedidoDTO pedidoDTO) {
+   @PostMapping
+    public ResponseEntity<PedidoDTO> create(@Valid @RequestBody PedidoDTO pedidoDTO) {
         PedidoDTO created = pedidoService.create(pedidoDTO);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
