@@ -62,9 +62,20 @@ public class PedidoService {
         return pedidoMapper.toDTO(pedido);
     }
 
+
+    // ========================================================================
+    // PUNTO DE EXPOSICIÓN (SUSTENTACIÓN):
+    // Usamos @Transactional para garantizar las propiedades ACID de la Base de Datos.
+    // Si estamos guardando 5 productos y en el 4to ocurre un error (ej. falta de stock),
+    // Spring Boot hará un "Rollback" automático y NO guardará nada del pedido.
+    // Esto evita inconsistencias graves (como cobrar sin tener inventario).
+    // ========================================================================
+
     @Transactional
     public PedidoDTO create(PedidoDTO pedidoDTO) {
+        
         // 1. Validar que el cliente exista
+
         Cliente cliente = clienteRepository.findById(pedidoDTO.getClienteId())
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado con ID: " + pedidoDTO.getClienteId()));
 
@@ -82,6 +93,15 @@ public class PedidoService {
 
         // 3. Procesar cada línea de pedido
         for (LineaPedidoDTO lineaDTO : pedidoDTO.getLineas()) {
+
+            // ... validación de stock ...
+            // ========================================================================
+            // PUNTO DE EXPOSICIÓN (SUSTENTACIÓN):
+            // Al hacer setStock(), JPA detecta automáticamente que la entidad cambió 
+            // (esto se llama 'Dirty Checking'). Al terminar el @Transactional, JPA 
+            // lanza el UPDATE en la BD automáticamente sin que tengamos que hacer .save().
+            // ========================================================================
+
             Producto producto = productoRepository.findById(lineaDTO.getProductoId())
                     .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con ID: " + lineaDTO.getProductoId()));
 
@@ -98,8 +118,14 @@ public class PedidoService {
             linea.setPedido(pedido);
             linea.setProducto(producto);
             linea.setCantidad(lineaDTO.getCantidad());
+
+            // ========================================================================
+            // PUNTO DE EXPOSICIÓN (SUSTENTACIÓN):
+            // Congelamos el precio en la Línea de Pedido. Así, si el producto sube 
+            // de precio mañana, el historial de este pedido mantendrá el precio exacto 
+            // al que el cliente lo compró hoy.
+            // ========================================================================
             
-            // Congelar el precio (Si mañana el producto sube de precio, este pedido ya tiene el precio de hoy guardado)
             linea.setPrecioUnitario(producto.getPrecio());
 
             // Calcular el subtotal y sumarlo al total general del pedido

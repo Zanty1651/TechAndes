@@ -48,6 +48,15 @@ public class PedidoController {
         return ResponseEntity.ok(pedidoService.findById(id));
     }
 
+    // ========================================================================
+    // PUNTO DE EXPOSICIÓN (SUSTENTACIÓN):
+    // Aquí usamos @Valid para que Spring verifique que el JSON entrante cumple 
+    // con las reglas de Jakarta Validation de nuestro DTO (@NotBlank, @NotNull) 
+    // ANTES de entrar al método.
+    // Además, devolvemos HttpStatus.CREATED (201), que es la mejor práctica REST 
+    // cuando se crea un nuevo recurso.
+    // ========================================================================
+
    @PostMapping
     public ResponseEntity<PedidoDTO> create(@Valid @RequestBody PedidoDTO pedidoDTO) {
         PedidoDTO created = pedidoService.create(pedidoDTO);

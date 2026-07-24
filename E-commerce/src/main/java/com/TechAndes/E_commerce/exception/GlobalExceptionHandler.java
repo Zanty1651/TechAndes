@@ -4,12 +4,22 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+
+
+// ========================================================================
+// PUNTO DE EXPOSICIÓN (SUSTENTACIÓN):
+// @RestControllerAdvice funciona como un "Interceptor Global". 
+// En lugar de llenar todos nuestros Controladores con bloques try-catch, 
+// centralizamos el manejo de errores aquí. Si el Service lanza una Excepción, 
+// Spring viene automáticamente a esta clase y nosotros formateamos la respuesta 
+// en un JSON limpio para que el Frontend no se rompa.
+// ========================================================================
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
